@@ -1,0 +1,34 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: postgres
+    env_file:
+      - .env
+    environment:
+      POSTGRES_DB: ${PG_NAME}
+      POSTGRES_USER: ${PG_USER}
+      POSTGRES_PASSWORD: ${PG_PASSWORD}
+    ports:
+      - "${PG_PORT}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: crud_app
+    depends_on:
+      - postgres
+    env_file:
+      - .env
+      - .conf.env
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./tools:/root/tools
+      - ./.conf.env:/root/.conf.env
+      - ./.env:/root/.env
+    restart: always
+volumes:
+  postgres_data:
