@@ -93,7 +93,7 @@ const docTemplate = `{
         },
         "/subscriptions/total": {
             "get": {
-                "description": "Получить суммарную стоимость подписок за выбранный период с фильтрацией по пользователю и названию сервиса",
+                "description": "Получить суммарную стоимость подписок за выбранный период с фильтрацией по пользователю и названию подписки",
                 "consumes": [
                     "application/json"
                 ],
@@ -120,14 +120,14 @@ const docTemplate = `{
                     },
                     {
                         "type": "string",
-                        "description": "Start date (YYYY-MM-DD)",
+                        "description": "Start date (MM-YYYY)",
                         "name": "start",
                         "in": "query",
                         "required": true
                     },
                     {
                         "type": "string",
-                        "description": "End date (YYYY-MM-DD)",
+                        "description": "End date (MM-YYYY)",
                         "name": "end",
                         "in": "query",
                         "required": true
@@ -333,6 +333,7 @@ var SwaggerInfo = &swag.Spec{
 	Description:      "API для управления подписками.",
 	InfoInstanceName: "swagger",
 	SwaggerTemplate:  docTemplate,
+
 }
 
 func init() {

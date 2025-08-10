@@ -168,7 +168,7 @@ paths:
       consumes:
       - application/json
       description: Получить суммарную стоимость подписок за выбранный период с фильтрацией
-        по пользователю и названию сервиса
+        по пользователю и названию подписки
       parameters:
       - description: User ID
         in: query
@@ -179,12 +179,12 @@ paths:
         in: query
         name: service_name
         type: string
-      - description: Start date (YYYY-MM-DD)
+      - description: Start date (MM-YYYY)
         in: query
         name: start
         required: true
         type: string
-      - description: End date (YYYY-MM-DD)
+      - description: End date (MM-YYYY)
         in: query
         name: end
         required: true

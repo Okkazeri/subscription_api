@@ -209,7 +209,7 @@ func (h *Handler) deleteSubscription(w http.ResponseWriter, r *http.Request) {
 }
 
 // @Summary      Get total subscription price
-// @Description  Получить суммарную стоимость подписок за выбранный период с фильтрацией по пользователю и названию сервиса
+// @Description  Получить суммарную стоимость подписок за выбранный период с фильтрацией по пользователю и названию подписки
 // @Tags         subscriptions
 // @Accept       json
 // @Produce      json

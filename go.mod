@@ -1,8 +1,6 @@
 module github/CRUD
 
-go 1.23.0
-
-toolchain go1.23.12
+go 1.24.6
 
 require (
 	github.com/golang-migrate/migrate/v4 v4.18.3
@@ -12,6 +10,7 @@ require (
 	github.com/jmoiron/sqlx v1.4.0
 	github.com/rs/cors v1.11.1
 	github.com/spf13/viper v1.20.1
+	github.com/swaggo/http-swagger v1.3.4
 )
 
 require (
@@ -39,7 +38,6 @@ require (
 	github.com/spf13/pflag v1.0.6 // indirect
 	github.com/subosito/gotenv v1.6.0 // indirect
 	github.com/swaggo/files v0.0.0-20220610200504-28940afbdbfe // indirect
-	github.com/swaggo/http-swagger v1.3.4 // indirect
 	github.com/swaggo/swag v1.8.1 // indirect
 	go.uber.org/atomic v1.9.0 // indirect
 	go.uber.org/multierr v1.9.0 // indirect

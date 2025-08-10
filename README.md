@@ -8,9 +8,6 @@
 * Настройка
 * Запуск приложения
 * Эндпоинты API
-* Миграции базы данных
-* Тонкие моменты
-* Заметки для разработчиков
 
 ## Функционал
 * Создание, чтение, обновление и удаление записей о подписках.
@@ -28,14 +25,14 @@
 
 1. Склонируйте репозиторий:
 ```bash
-git clone https://github.com/Okkazeri/CRUD
-cd CRUD
+git clone https://github.com/Okkazeri/subscriptions-api.git
+cd subscriptions-api
 ```
 2. Убедитесь, что Docker и Docker Compose установлены и работают на вашей системе.
 
 ## Настройка
 
-Приложение использует переменные окружения, хранящиеся в файлах `.env` и `.conf.env.` Создайте эти файлы в корневой директории проекта со следующей структурой:
+Приложение использует переменные окружения, хранящиеся в файлах `.env` и `.conf.env.`:
 
 ### Пример `.env`
 
@@ -64,10 +61,56 @@ ENV=local
 
 ## Конечные точки API
 * `POST /subscriptions` - Создание новой подписки.
-* `GET /subscriptions` - Список всех подписок (с опциональными фильтрами: user_id, service_name).
+  
+  Пример тела запроса:
+```json
+{
+    "service_name": "Yandex Plus",
+    "price": 400,
+    "user_id": "a60e05c4-a178-4416-86f6-d51de16c4c1f",
+    "start_date": "07-2025"
+}
+```
+
+* `GET /subscriptions` - Список всех подписок.
+
+  Пример ответа:
+```json
+[
+    {
+        "id": "de0eceef-9ac1-4fd9-a40e-3da156ee8105",
+        "service_name": "Yandex Plus",
+        "price": 400,
+        "user_id": "a60e05c4-a178-4416-86f6-d51de16c4c1f",
+        "start_date": "07-2025"
+    }
+]
+```
 * `GET /subscriptions/{id}` - Получение подписки по ID.
+  
+   Пример URL:
+```bash
+http://localhost:8080/subscriptions/de0eceef-9ac1-4fd9-a40e-3da156ee8105
+```
 * `PUT /subscriptions/{id}` - Обновление подписки.
+
+   Пример URL:
+```bash
+http://localhost:8080/subscriptions/de0eceef-9ac1-4fd9-a40e-3da156ee8105
+```
+
+Пример тела запроса:
+
+```json
+{
+    "price": 1000,
+    "end_date": "09-2025"
+}
+```
 * `DELETE /subscriptions/{id}` - Удаление подписки.
 * `GET /subscriptions/total` - Расчет общей стоимости подписок (параметры запроса: user_id, start_date, end_date).
-  
-* Тонкий момент: Параметры start_date и end_date должны быть в формате MM-YYYY (например, 07-2025). Неверный формат приведет к ответу 400 Bad Request.
+
+   Пример URL:
+```bash
+http://localhost:8080/subscriptions/total?user_id=a60e05c4-a178-4416-86f6-d51de16c4c1f&start_date=07-2025&end_date=10-2025
+```
