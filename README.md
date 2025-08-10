@@ -25,8 +25,8 @@
 
 1. Склонируйте репозиторий:
 ```bash
-git clone https://github.com/Okkazeri/subscriptions-api.git
-cd subscriptions-api
+https://github.com/Okkazeri/subscription_api.git
+cd subscriptions_api
 ```
 2. Убедитесь, что Docker и Docker Compose установлены и работают на вашей системе.
 
